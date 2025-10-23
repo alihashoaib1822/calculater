@@ -1,0 +1,118 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+body {
+  background: radial-gradient(circle at top, #ff9ff3, #48dbfb, #1dd1a1);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  overflow: hidden;
+}
+
+.calculator {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(20px);
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 25px;
+  padding: 25px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3), inset 0 0 25px rgba(255, 255, 255, 0.1);
+  width: 340px;
+  text-align: center;
+  transition: all 0.4s ease;
+}
+
+.calculator:hover {
+  transform: scale(1.03);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 0 40px rgba(255, 255, 255, 0.15);
+}
+
+#display {
+  width: 100%;
+  height: 70px;
+  font-size: 28px;
+  text-align: right;
+  margin-bottom: 15px;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 15px;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+button {
+  height: 70px;
+  font-size: 24px;
+  border: none;
+  border-radius: 18px;
+  font-weight: bold;
+  cursor: pointer;
+  color: #fff;
+  transition: all 0.2s ease;
+  background: linear-gradient(135deg, #6c5ce7, #00cec9);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glow effect on click */
+button::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, opacity 0.5s ease;
+  opacity: 0;
+}
+
+button:active::after {
+  width: 200%;
+  height: 200%;
+  opacity: 0;
+}
+
+button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  filter: brightness(1.2);
+}
+
+/* Special buttons */
+button:nth-child(1) { background: linear-gradient(135deg, #ff6b6b, #ff9f43); }  /* C */
+button:nth-child(2) { background: linear-gradient(135deg, #ff9f43, #feca57); }  /* DEL */
+button:nth-child(3) { background: linear-gradient(135deg, #1dd1a1, #10ac84); }  /* ➗ */
+button:nth-child(4) { background: linear-gradient(135deg, #54a0ff, #2e86de); }  /* ✖️ */
+button:nth-child(8) { background: linear-gradient(135deg, #f368e0, #ee5253); }  /* ➖ */
+button:nth-child(12){ background: linear-gradient(135deg, #ff9f43, #ee5253); }  /* ➕ */
+button:nth-child(16){ background: linear-gradient(135deg, #48dbfb, #00cec9); }  /* = */
+button:nth-child(20){ background: linear-gradient(135deg, #1abc9c, #2ecc71); }  /* 0 */
+button:nth-child(21){ background: linear-gradient(135deg, #ffb8b8, #feca57); }  /* . */
+
+/* Emoji style for operators */
+button:nth-child(3)::before { content: "➗ "; }
+button:nth-child(4)::before { content: "✖️ "; }
+button:nth-child(8)::before { content: "➖ "; }
+button:nth-child(12)::before { content: "➕ "; }
+button:nth-child(16)::before { content: "✅ "; }
+
+
+
+
+
+
+
+
